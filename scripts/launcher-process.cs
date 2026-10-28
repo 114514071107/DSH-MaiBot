@@ -52,19 +52,22 @@ public static class DshLauncherProcess {
     }
     public static int[] ListeningPids(int port) {
         var found = new HashSet<int>();
+        // Ask Windows to classify listeners, rather than infer them from the
+        // state field of ALL rows. This host reports state=0 for live LISTEN
+        // rows (both IPv4/IPv6); filtering state==2 silently loses ownership.
+        const int OwnerPidListener = 3; // TCP_TABLE_OWNER_PID_LISTENER
         foreach (int family in new int[]{2,23}) {
-            int size=0; GetExtendedTcpTable(IntPtr.Zero, ref size, false, family, 5, 0);
+            int size=0; GetExtendedTcpTable(IntPtr.Zero, ref size, false, family, OwnerPidListener, 0);
             IntPtr buffer=Marshal.AllocHGlobal(size);
             try {
-                if (GetExtendedTcpTable(buffer, ref size, false, family, 5, 0)!=0)
+                if (GetExtendedTcpTable(buffer, ref size, false, family, OwnerPidListener, 0)!=0)
                     throw new InvalidOperationException("Cannot inspect TCP ownership");
                 int count=Marshal.ReadInt32(buffer); int rowSize=family==2?24:56;
                 for(int i=0;i<count;i++) {
                     IntPtr row=IntPtr.Add(buffer,4+i*rowSize);
-                    int state=Marshal.ReadInt32(row,family==2?0:48);
                     int offset=family==2?8:20;
                     int localPort=Marshal.ReadByte(row,offset)*256+Marshal.ReadByte(row,offset+1);
-                    if(state==2 && localPort==port) found.Add(Marshal.ReadInt32(row,family==2?20:52));
+                    if(localPort==port) found.Add(Marshal.ReadInt32(row,family==2?20:52));
                 }
             } finally { Marshal.FreeHGlobal(buffer); }
         }

@@ -1,0 +1,50 @@
+[
+  {
+    "family": "127.0.0.1",
+    "created_by_pid": 3456,
+    "tables": {
+      "3": {
+        "return_code": 0,
+        "matched": [
+          {
+            "state": 0,
+            "owner_pid": 3456
+          }
+        ]
+      },
+      "5": {
+        "return_code": 0,
+        "matched": [
+          {
+            "state": 0,
+            "owner_pid": 3456
+          }
+        ]
+      }
+    }
+  },
+  {
+    "family": "::1",
+    "created_by_pid": 3456,
+    "tables": {
+      "3": {
+        "return_code": 0,
+        "matched": [
+          {
+            "state": 0,
+            "owner_pid": 3456
+          }
+        ]
+      },
+      "5": {
+        "return_code": 0,
+        "matched": [
+          {
+            "state": 0,
+            "owner_pid": 3456
+          }
+        ]
+      }
+    }
+  }
+]

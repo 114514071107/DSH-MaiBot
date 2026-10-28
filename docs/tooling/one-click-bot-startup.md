@@ -95,6 +95,8 @@ Console 的 DSH_RUNTIME_ROOT 支持需与此次 server.js 配套发布；插件�
 
 ## 离线证据
 
+2026-10-29监听识别补修：本机Windows TCP表的实际监听行state返回0，旧版只接受2会导致已监听的Bot/Console都超时退出。当前辅助模块改用Windows监听者专用表，同时保留PID/实例/版本/心跳/认证检查；仅安装 `launcher-process.cs`，不需改超时或降低就绪要求。根因、真实IPv4/IPv6回归及恢复结果见[本轮记录](../reviews/2026-10-29-startup-listener.md)。
+
 命令：`D:\dsbot\venv\Scripts\python.exe -B -m unittest discover -s tests -p test_repair_launcher.py`。
 
 测试使用临时中文/空格路径、复制到临时目录的 Python 可执行文件作为 astrbot.exe、合成 run 文件、随机本机端口及有限生命周期 Node 替身；没有导入生产插件或启动真实 Bot。覆盖 PS1 默认 Bot 无 Node、cmd 默认双组件及缺 Console 失败、临时 DPAPI 凭据、并发冷启动、重复启动、失效 PID、启动时间不符、端口冲突、非零退出、超时清理、UTF-8 中文配置与日志、真实 cmd 入口的两种解释器选择及父 Job 独立性。解释器版本与最终结果见补修记录；不能据此宣称真实 QQ 已验收。
