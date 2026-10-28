@@ -1,0 +1,10 @@
+Shell selection: PowerShell 7.6.9; capabilities verified; rejected=0
+PowerShell 7.6.9
+Logs: D:\dsbot\logs\launcher
+Bot created; waiting for owned listener
+Bot ready: identity, loaded version, heartbeat and transport evidence verified; QQ client delivery not checked
+{"component":"Bot","ok":true,"error":"","action":"Start","readiness":"ready","running":true,"status":"succeeded","time":"2026-10-28T21:46:07.2361128Z"}
+Console created; waiting for owned listener
+Console ready: identity, loaded version, heartbeat and transport evidence verified; QQ client delivery not checked
+{"component":"Console","ok":true,"error":"","action":"Start","readiness":"ready","running":true,"status":"succeeded","time":"2026-10-28T21:46:11.2463052Z"}
+{"component":"All","ok":true,"results":[{"component":"Bot","ok":true,"error":"","action":"Start","readiness":"ready","running":true,"status":"succeeded","time":"2026-10-28T21:46:07.2361128Z"},{"component":"Console","ok":true,"error":"","action":"Start","readiness":"ready","running":true,"status":"succeeded","time":"2026-10-28T21:46:11.2463052Z"}],"action":"Start","status":"succeeded","time":"2026-10-28T21:46:11.5040760Z"}

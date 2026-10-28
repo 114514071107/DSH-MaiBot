@@ -1,0 +1,8 @@
+Shell selection: PowerShell 7.6.9; capabilities verified; rejected=0
+PowerShell 7.6.9
+Logs: D:\dsbot\logs\launcher
+Bot reuse: verified ready; QQ client delivery not checked
+{"component":"Bot","error":"","status":"succeeded","ok":true,"action":"Start","running":true,"time":"2026-10-28T21:46:59.4955780Z","readiness":"ready"}
+Console reuse: verified ready; QQ client delivery not checked
+{"component":"Console","error":"","status":"succeeded","ok":true,"action":"Start","running":true,"time":"2026-10-28T21:47:02.0347191Z","readiness":"ready"}
+{"ok":true,"action":"Start","status":"succeeded","time":"2026-10-28T21:47:02.2822374Z","component":"All","results":[{"component":"Bot","error":"","status":"succeeded","ok":true,"action":"Start","running":true,"time":"2026-10-28T21:46:59.4955780Z","readiness":"ready"},{"component":"Console","error":"","status":"succeeded","ok":true,"action":"Start","running":true,"time":"2026-10-28T21:47:02.0347191Z","readiness":"ready"}]}

@@ -1,0 +1,47 @@
+test_child_exit_code_is_preserved_under_both_real_shells (test_repair_launcher.LauncherExitCodeRegression.test_child_exit_code_is_preserved_under_both_real_shells) ... ok
+test_cmd_selects_once_and_preserves_quoted_arguments_and_exit_code (test_repair_launcher.LauncherExitCodeRegression.test_cmd_selects_once_and_preserves_quoted_arguments_and_exit_code) ... ok
+test_fast_worker_exit_before_identity_uses_its_exact_observation (test_repair_launcher.LauncherExitCodeRegression.test_fast_worker_exit_before_identity_uses_its_exact_observation) ... ok
+test_same_core_under_both_shells_and_explorer_entry (test_repair_launcher.LauncherRegression.test_same_core_under_both_shells_and_explorer_entry) ...
+  test_same_core_under_both_shells_and_explorer_entry (test_repair_launcher.LauncherRegression.test_same_core_under_both_shells_and_explorer_entry) (shell='powershell.exe') ... FAIL
+test_application_dies_with_worker_under_real_supported_shells (test_repair_worker_job.WorkerJob.test_application_dies_with_worker_under_real_supported_shells) ...
+  test_application_dies_with_worker_under_real_supported_shells (test_repair_worker_job.WorkerJob.test_application_dies_with_worker_under_real_supported_shells) (shell='powershell.exe') ... FAIL
+test_real_restart_and_bot_ownership_both_shells (test_repair_console_lifecycle.ActualConsoleLifecycle.test_real_restart_and_bot_ownership_both_shells) ... ok
+test_verified_legacy_orphan_is_stopped_without_targeting_port_owner_alone (test_repair_legacy_console_stop.LegacyConsoleStop.test_verified_legacy_orphan_is_stopped_without_targeting_port_owner_alone) ... ok
+launcher matrix exercised: pwsh.exe
+
+======================================================================
+FAIL: test_same_core_under_both_shells_and_explorer_entry (test_repair_launcher.LauncherRegression.test_same_core_under_both_shells_and_explorer_entry) (shell='powershell.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH Workspace\deepseek-chat-qqbot\tests\test_repair_launcher.py", line 133, in test_same_core_under_both_shells_and_explorer_entry
+    self.assertEqual(code, 0, (out+err).decode('utf-8',errors='replace'))
+AssertionError: 1 != 0 : AuthorizationManager check failed.
+
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+
+    + FullyQualifiedErrorId : UnauthorizedAccess
+
+
+
+======================================================================
+FAIL: test_application_dies_with_worker_under_real_supported_shells (test_repair_worker_job.WorkerJob.test_application_dies_with_worker_under_real_supported_shells) (shell='powershell.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH Workspace\deepseek-chat-qqbot\tests\test_repair_worker_job.py", line 34, in test_application_dies_with_worker_under_real_supported_shells
+    self.assertEqual(launch.returncode,0,launch.stdout+launch.stderr)
+AssertionError: 1 != 0 : AuthorizationManager check failed.
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\DSH Workspace\deepseek-chat-qqbot\tests\test_repair_worker_job.py", line 52, in test_application_dies_with_worker_under_real_supported_shells
+    self.assertEqual(stopped.returncode,0,stopped.stdout.decode('utf-8',errors='replace'))
+AssertionError: 1 != 0 :
+
+----------------------------------------------------------------------
+Ran 7 tests in 368.447s
+
+FAILED (failures=2)
