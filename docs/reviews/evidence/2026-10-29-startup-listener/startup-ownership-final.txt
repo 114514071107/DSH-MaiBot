@@ -1,8 +1,0 @@
-test_default_cold_start_requires_loaded_heartbeat_not_just_port (test_repair_startup_ownership.ExistingStartOwnership.test_default_cold_start_requires_loaded_heartbeat_not_just_port) ... ok
-test_dual_component_summary_cannot_hide_unready_bot (test_repair_startup_ownership.ExistingStartOwnership.test_dual_component_summary_cannot_hide_unready_bot) ... ok
-test_reused_readiness_timeout_preserves_original_instance (test_repair_startup_ownership.ExistingStartOwnership.test_reused_readiness_timeout_preserves_original_instance) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 62.274s
-
-OK

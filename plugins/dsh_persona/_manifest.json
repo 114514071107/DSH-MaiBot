@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "id": "io.github.dsh.persona",
+  "version": "1.0.0",
+  "name": "DSH 人设切换",
+  "description": "查看人设库，允许授权成员切换全局人设",
+  "author": {
+    "name": "114514071107",
+    "url": "https://github.com/114514071107"
+  },
+  "license": "AGPL-3.0",
+  "urls": {
+    "repository": "https://github.com/114514071107/DSH-MaiBot"
+  },
+  "host_application": {
+    "min_version": "1.5.0",
+    "max_version": "1.5.99"
+  },
+  "sdk": {
+    "min_version": "2.24.0",
+    "max_version": "2.24.99"
+  },
+  "plugin_type": "tool",
+  "capabilities": [
+    "personality.list",
+    "personality.get_current",
+    "personality.switch",
+    "send.text"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  }
+}

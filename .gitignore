@@ -1,4 +1,12 @@
 # Byte-compiled / optimized / DLL files
+/instance/
+/MaiBot/
+/env/
+**/config.toml
+**/bot_config.toml
+**/adapter_policy.toml
+**/model_config.toml
+**/model_catalog.toml
 __pycache__/
 *.py[codz]
 *$py.class
