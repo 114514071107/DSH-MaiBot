@@ -70,7 +70,8 @@ def prepare(instance, old):
     m["api_providers"][0]["api_key"] = key
     flash, = [model for model in m["models"] if model["name"] == "deepseek-v4-flash"]
     flash["model_identifier"] = "deepseek-flash"
-    for role in ("planner", "replyer", "utils", "learner", "fast_model", "memory"):
+    flash["visual"] = True
+    for role in ("planner", "replyer", "utils", "learner", "fast_model", "memory", "vlm"):
         m["model_task_config"][role]["model_list"] = ["deepseek-v4-flash"]
     dest = instance / "plugins/dsh_persona"
     shutil.copytree(ROOT / "plugins/dsh_persona", dest, ignore=shutil.ignore_patterns("__pycache__"))

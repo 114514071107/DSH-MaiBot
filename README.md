@@ -32,7 +32,7 @@ D:\MaiBot\env\Scripts\python.exe scripts\prepare.py D:\MaiBot\instance D:\dsbot
 D:\MaiBot\env\Scripts\python.exe -m unittest discover -s tests
 ```
 
-脚本读取旧实例中的官方账号、主人绑定和 DeepSeek 凭据，在本机的受限目录里写入配置。请勿提交实例、日志、登录链接或密钥。聊天调用会把相应上下文发送给配置的模型服务。默认对话模型标识为 `deepseek-flash`。未配置独立的视觉和嵌入服务时，图片理解和向量检索不可用。费用由服务商计量，脚本不设月度硬上限。
+脚本读取旧实例中的官方账号、主人绑定和 DeepSeek 凭据，在本机的受限目录里写入配置。请勿提交实例、日志、登录链接或密钥。聊天和图片理解共用 `deepseek-flash`，相关上下文和图片会发送给 DeepSeek。向量检索需要另配嵌入模型。费用由服务商计量，脚本不设月度硬上限。
 
 确认旧实例已停止，再运行以下命令。实例运行时不要重复初始化或覆盖配置。
 
@@ -46,7 +46,7 @@ D:\MaiBot\env\Scripts\python.exe scripts\enable-private.py D:\MaiBot\instance
 
 - 本机管理地址为 [WebUI](http://127.0.0.1:8001/bots)。用 `D:\MaiBot\env\Scripts\maibot.exe host open-webui -d D:\MaiBot\instance` 获取一次性登录入口。
 - 用 `.\scripts\stop.ps1` 关闭宿主，手动启动用 `.\scripts\start.ps1`。登录自启使用独立复制到运行目录的脚本。修改启动脚本后需重跑安装自启命令。
-- 回退时先停宿主，在 Windows 的 `shell:startup` 中移除 DSH-MaiBot 快捷方式，确认新实例已退出，再启动旧实例。不要同时运行同一 QQ 账号的两个连接。
+- 如果仍保留旧实例，回退前先停宿主，在 Windows 的 `shell:startup` 中移除 DSH-MaiBot 快捷方式，确认新实例已退出，再启动旧实例。旧分支仅含源码，无法恢复本地聊天数据和凭据。
 - 试用脚本会在启动前验证主人私聊规则。开放群聊前须另行更新策略和启动检查、验证群主授权及跨会话隔离。参见 [官方 QQ 适配器文档](https://docs.maibot.chat/manual/adapters/qq-official)。
 
 ## 版本与来源
