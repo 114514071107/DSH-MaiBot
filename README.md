@@ -42,6 +42,26 @@ D:\MaiBot\env\Scripts\python.exe scripts\enable-private.py D:\MaiBot\instance
 .\scripts\install-startup.ps1
 ```
 
+## 本机长期记忆检索
+
+Windows x64 使用 [Qwen3-Embedding-0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) 和 [llama.cpp b13721 CPU 版](https://github.com/ggml-org/llama.cpp/releases/tag/b13721)。模型和程序分别从 ModelScope 官方 Qwen 仓库和 GitHub 下载，脚本校验两个文件的 SHA-256。服务只监听 `127.0.0.1:8091`，使用 8 个 CPU 线程和 last pooling，输出 1024 维向量。只将文本嵌入任务交给本地服务，聊天、记忆整理和图片理解仍使用 DeepSeek。
+
+首次启用前，确认没有用其他模型建立的向量索引。即使维度相同，不同模型的向量也不能混用。以下步骤适用于已运行且尚未分配嵌入模型的实例，每一步成功后再继续。
+
+```powershell
+$python = 'D:\MaiBot\env\Scripts\python.exe'
+& $python scripts\embedding.py install
+.\scripts\embedding-server.ps1
+& $python scripts\embedding.py check
+.\scripts\stop.ps1
+& $python scripts\embedding.py configure
+New-Item -ItemType File D:\MaiBot\embedding\enabled
+.\scripts\install-startup.ps1
+.\scripts\start.ps1
+```
+
+配置脚本先用三句中文核对向量维度和相似度顺序，再备份配置到实例内的 `local-backups`，同时适配首次启动前的单文件配置和启动后的共享模型目录。启动脚本检查主人私聊策略，等待本地模型就绪后再启动机器人。服务异常时查看 `D:\MaiBot\embedding\err.log`，运行 `embedding.py check` 可单独检查检索。停用时先停止两项服务，移除 `enabled` 标记并恢复备份的同名配置，勿删除记忆目录。
+
 ## 日常管理
 
 - 本机管理地址为 [WebUI](http://127.0.0.1:8001/bots)。用 `D:\MaiBot\env\Scripts\maibot.exe host open-webui -d D:\MaiBot\instance` 获取一次性登录入口。

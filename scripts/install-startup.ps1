@@ -2,7 +2,7 @@ param([string]$Root = 'D:\MaiBot')
 $ErrorActionPreference = 'Stop'
 $run = Join-Path $Root 'launcher'
 New-Item -ItemType Directory -Force -Path $run | Out-Null
-foreach ($name in 'start.ps1','check_scope.py') {
+foreach ($name in 'start.ps1','check_scope.py','embedding-server.ps1') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $run -Force
 }
 $startup = [Environment]::GetFolderPath('Startup')

@@ -10,4 +10,7 @@ if (Get-NetTCPConnection -State Listen -LocalPort 8001 -ErrorAction SilentlyCont
 }
 & $python "$PSScriptRoot\check_scope.py" $instance
 if ($LASTEXITCODE -ne 0) { throw 'Private scope check failed' }
+if (Test-Path "$Root\embedding\enabled") {
+    & "$PSScriptRoot\embedding-server.ps1" -Root $Root
+}
 Start-Process -WindowStyle Hidden -FilePath $python -ArgumentList '-X','utf8','bot.py' -WorkingDirectory $core -RedirectStandardOutput "$instance\out.log" -RedirectStandardError "$instance\err.log"
